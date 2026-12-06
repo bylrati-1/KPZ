@@ -1,0 +1,97 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="FiveInARow" name="Proxy — П’ять у рядку">
+    <mxGraphModel dx="951" dy="1511" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="form" parent="1" style="swimlane;horizontal=1;startSize=28;rounded=0;html=1;fontStyle=1;fontSize=12;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#222222;" value="GameForm" vertex="1">
+          <mxGeometry height="141" width="280" x="50" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="form-fields" connectable="0" parent="form" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=7;fontSize=11;" value="− proxy: GameProxy&lt;br&gt;− game: IGame" vertex="1">
+          <mxGeometry height="45" width="280" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="form-line" connectable="0" parent="form" style="shape=line;strokeColor=#222222;" vertex="1">
+          <mxGeometry width="280" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="form-methods" connectable="0" parent="form" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=7;fontSize=11;" value="− BoardClicked(sender, e)&lt;br&gt;− LockChanged(sender, e)&lt;br&gt;− NewGame(sender, e)" vertex="1">
+          <mxGeometry height="68" width="280" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="board" parent="1" style="swimlane;horizontal=1;startSize=28;rounded=0;html=1;fontStyle=1;fontSize=12;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#222222;" value="BoardView" vertex="1">
+          <mxGeometry height="102" width="280" x="50" y="-160" as="geometry" />
+        </mxCell>
+        <mxCell id="board-fields" connectable="0" parent="board" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=7;fontSize=11;" value="~ Game: IGame" vertex="1">
+          <mxGeometry height="26" width="280" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="board-line" connectable="0" parent="board" style="shape=line;strokeColor=#222222;" vertex="1">
+          <mxGeometry width="280" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="board-methods" connectable="0" parent="board" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=7;fontSize=11;" value="~ TryGetCell(location, row, column): bool&lt;br&gt;# OnPaint(e): void" vertex="1">
+          <mxGeometry height="48" width="280" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="game" parent="1" style="swimlane;horizontal=1;startSize=28;rounded=0;html=1;fontStyle=1;fontSize=12;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#222222;" value="«interface» IGame" vertex="1">
+          <mxGeometry height="160" width="280" x="280" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="game-fields" connectable="0" parent="game" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=7;fontSize=11;" value="+ Size: int&lt;br&gt;+ CurrentPlayer, Winner: Stone&lt;br&gt;+ IsFinished: bool" vertex="1">
+          <mxGeometry height="64" width="280" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="game-line" connectable="0" parent="game" style="shape=line;strokeColor=#222222;" vertex="1">
+          <mxGeometry width="280" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="game-methods" connectable="0" parent="game" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=7;fontSize=11;" value="+ GetStone(row, column): Stone&lt;br&gt;+ Play(row, column): MoveResult&lt;br&gt;+ Reset(): void" vertex="1">
+          <mxGeometry height="68" width="280" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy" parent="1" style="swimlane;horizontal=1;startSize=28;rounded=0;html=1;fontStyle=1;fontSize=12;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#222222;" value="GameProxy" vertex="1">
+          <mxGeometry height="161" width="290" x="55" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy-fields" connectable="0" parent="proxy" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=7;fontSize=11;" value="− realGame: FiveInARowGame?&lt;br&gt;+ MovesLocked, IsGameCreated: bool" vertex="1">
+          <mxGeometry height="45" width="290" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy-line" connectable="0" parent="proxy" style="shape=line;strokeColor=#222222;" vertex="1">
+          <mxGeometry width="290" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy-methods" connectable="0" parent="proxy" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=7;fontSize=11;" value="+ SetMovesLocked(locked): void&lt;br&gt;+ Play(row, column): MoveResult&lt;br&gt;+ GetStone(row, column): Stone&lt;br&gt;+ Reset(): void" vertex="1">
+          <mxGeometry height="88" width="290" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="real" parent="1" style="swimlane;horizontal=1;startSize=28;rounded=0;html=1;fontStyle=1;fontSize=12;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#222222;" value="FiveInARowGame" vertex="1">
+          <mxGeometry height="161" width="290" x="660" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="real-fields" connectable="0" parent="real" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=7;fontSize=11;" value="− board: Stone[,]&lt;br&gt;− moves: int" vertex="1">
+          <mxGeometry height="45" width="290" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="real-line" connectable="0" parent="real" style="shape=line;strokeColor=#222222;" vertex="1">
+          <mxGeometry width="290" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="real-methods" connectable="0" parent="real" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=7;fontSize=11;" value="+ Play(row, column): MoveResult&lt;br&gt;+ GetStone(row, column): Stone&lt;br&gt;+ Reset(): void&lt;br&gt;− Count(row, column, stepRow, stepColumn): int" vertex="1">
+          <mxGeometry height="88" width="290" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="form" style="html=1;strokeColor=#222222;fontColor=#111111;labelBackgroundColor=#ffffff;startArrow=diamond;startFill=1;endArrow=none;" target="board" value="Contains">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="form" style="html=1;strokeColor=#222222;fontColor=#111111;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;" target="game" value="Use">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" style="html=1;strokeColor=#222222;fontColor=#111111;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;" target="game" value="Reads board">
+          <mxGeometry relative="1" x="0.0123" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="-20" />
+              <mxPoint x="410" y="-20" />
+            </Array>
+            <mxPoint x="290" y="-58" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="form" style="html=1;strokeColor=#222222;fontColor=#111111;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=0.27;exitY=1;entryX=0.24;entryY=0;" target="proxy" value="Sets access">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="proxy" style="html=1;strokeColor=#222222;fontColor=#111111;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;" target="game" value="Implements">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="real" style="html=1;strokeColor=#222222;fontColor=#111111;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;" target="game" value="Implements">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="proxy" style="html=1;strokeColor=#222222;fontColor=#111111;labelBackgroundColor=#ffffff;startArrow=diamond;startFill=1;endArrow=none;endFill=0;" target="real" value="Creates on first allowed move">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
